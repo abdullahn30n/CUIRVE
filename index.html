@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<!--
+  CUIVRE - Coffee Atelier | Bahria University (Karachi Campus)
+  Course: ICT (ICL 301) | Class: BSE-[4]-1(B) | Instructor: Zoobia Zeeshan
+  Team: Abdullah (02-131262-120), Malik Zarrar Haider Awan (02-131262-054),
+        Muneeb Ullah (02-131262-026), Hasnain Haider (02-131262-121)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUIVRE | Coffee Atelier</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation bar (Module: Abdullah) -->
+  <header class="site-nav" id="navbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">CUIVRE <small>Coffee Atelier</small></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#builder">Build Cup</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#rituals">Rituals</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Open order drawer">
+          Order (<span id="cartCount">0</span>)
+        </button>
+        <a class="btn btn--sm nav-reserve-btn" href="#visit">Reserve</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero section (Module: Abdullah) -->
+    <section class="hero" id="home">
+      <img class="hero__img" src="assets/images/hero.jpg" alt="Espresso and latte on roasted coffee beans">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow">Specialty Coffee Atelier</p>
+        <h1 class="hero__title">Crafted for the<br>love of <em>coffee.</em></h1>
+        <p class="hero__lead">CUIVRE is a small-batch coffee atelier in Karachi. Single-origin beans roasted dark and honest, poured slowly, served in a room that lets you stay.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#menu">Explore our menu</a>
+          <a class="btn-ghost" href="#story">Discover our story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decorative scrolling marquee (pure CSS) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span>Slow bar</span><i></i><span>Single-origin</span><i></i><span>Fresh pastry</span><i></i><span>Brunch</span><i></i><span>Cold brew</span><i></i><span>Small-batch roast</span><i></i></div>
+        <div class="marquee__group"><span>Slow bar</span><i></i><span>Single-origin</span><i></i><span>Fresh pastry</span><i></i><span>Brunch</span><i></i><span>Cold brew</span><i></i><span>Small-batch roast</span><i></i></div>
+      </div>
+    </div>
+
+    <!-- Brand story and 4-step preparation process (Module: Hasnain Haider) -->
+    <section class="sec sec--cream" id="story">
+      <div class="container">
+        <div class="story">
+          <div>
+            <p class="label">Our story</p>
+            <h2 class="h-section">A quiet argument <em>against hurry.</em></h2>
+            <p class="story__lead">CUIVRE takes its name from copper: the warm metal of the first roasting drums and the colour of a good crema. We started with a simple idea — serve fewer things, and serve them properly.</p>
+            <p>Our beans are chosen for clarity of flavour, roasted in small batches and cupped before anything reaches the bar. Every morning the grinder and recipe are adjusted for the weather and the beans' age.</p>
+          </div>
+          <div class="story__photos">
+            <img class="photo-tall" src="assets/images/story-beans.jpg" alt="Freshly roasted coffee beans">
+            <img class="photo-float" src="assets/images/story-cup.jpg" alt="Latte with rosetta art on dark stone">
+          </div>
+        </div>
+
+        <ol class="process">
+          <li><span class="num">01</span><h3>Source</h3><p>Beans chosen for clarity of flavour and consistency across the season.</p></li>
+          <li><span class="num">02</span><h3>Roast</h3><p>Small batches, profiled by taste and cupped before anything reaches the bar.</p></li>
+          <li><span class="num">03</span><h3>Extract</h3><p>Grinder and recipe adjusted every morning for the weather and beans' age.</p></li>
+          <li><span class="num">04</span><h3>Serve</h3><p>Poured warm, on ceramic, with the time to enjoy it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bestsellers (Module: Malik Zarrar Haider Awan) -->
+    <section class="sec sec--espresso" id="menu">
+      <div class="container">
+        <p class="label">Bestsellers</p>
+        <h2 class="h-section">Three places <em>to begin.</em></h2>
+        <div class="cards">
+          <article class="card">
+            <img src="assets/images/espresso.jpg" alt="Espresso in a ceramic cup">
+            <div class="card__body">
+              <h3>Espresso</h3>
+              <p>Dense, sweet and quietly bitter, pulled short.</p>
+              <div class="card__foot">
+                <span class="price">$3.20</span>
+                <button class="btn btn--sm" type="button" onclick="addToCart('Espresso', 3.20, '')">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/images/flat-white.jpg" alt="Flat white on a stone counter">
+            <div class="card__body">
+              <h3>Flat White</h3>
+              <p>Velvety microfoam milk over a double shot.</p>
+              <div class="card__foot">
+                <span class="price">$4.20</span>
+                <button class="btn btn--sm" type="button" onclick="addToCart('Flat White', 4.20, '')">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/images/latte.jpg" alt="Latte with rosetta art">
+            <div class="card__body">
+              <h3>Signature Latte</h3>
+              <p>Soft, milky and easy to linger over.</p>
+              <div class="card__foot">
+                <span class="price">$4.80</span>
+                <button class="btn btn--sm" type="button" onclick="addToCart('Signature Latte', 4.80, '')">Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's specials horizontal strip (Module: Malik Zarrar Haider Awan) -->
+    <section class="sec sec--coffee" id="specials">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="label">Today's specials</p>
+            <h2 class="h-section">Fresh <em>on the pass.</em></h2>
+          </div>
+          <p class="muted">Scroll sideways to browse today's featured picks.</p>
+        </div>
+
+        <div class="specials-row">
+          <article class="special-card">
+            <div class="special-card__img"><img src="assets/images/latte.jpg" alt="Signature Latte"><span class="special-tag">House</span></div>
+            <div class="special-card__body">
+              <h3>Signature Latte</h3>
+              <p>Double espresso with silky steamed milk.</p>
+              <div class="card__foot"><span class="price">$4.80</span><button class="add-btn" type="button" aria-label="Add Signature Latte" onclick="addToCart('Signature Latte', 4.80, '')">+</button></div>
+            </div>
+          </article>
+
+          <article class="special-card">
+            <div class="special-card__img"><img src="assets/images/coldbrew.jpg" alt="Cold Brew"><span class="special-tag">Chilled</span></div>
+            <div class="special-card__body">
+              <h3>Cold Brew</h3>
+              <p>Steeped for 18 hours, smooth over ice.</p>
+              <div class="card__foot"><span class="price">$4.60</span><button class="add-btn" type="button" aria-label="Add Cold Brew" onclick="addToCart('Cold Brew', 4.60, '')">+</button></div>
+            </div>
+          </article>
+
+          <article class="special-card">
+            <div class="special-card__img"><img src="assets/images/croissant.jpg" alt="Butter Croissant"><span class="special-tag">Bakery</span></div>
+            <div class="special-card__body">
+              <h3>Butter Croissant</h3>
+              <p>Layered, golden and baked every morning.</p>
+              <div class="card__foot"><span class="price">$3.80</span><button class="add-btn" type="button" aria-label="Add Butter Croissant" onclick="addToCart('Butter Croissant', 3.80, '')">+</button></div>
+            </div>
+          </article>
+
+          <article class="special-card">
+            <div class="special-card__img"><img src="assets/images/pourover.jpg" alt="Pour-over coffee"><span class="special-tag">Slow bar</span></div>
+            <div class="special-card__body">
+              <h3>Pour-over</h3>
+              <p>Hand-brewed to order for clean flavour notes.</p>
+              <div class="card__foot"><span class="price">$5.50</span><button class="add-btn" type="button" aria-label="Add Pour-over" onclick="addToCart('Pour-over', 5.50, '')">+</button></div>
+            </div>
+          </article>
+
+          <article class="special-card">
+            <div class="special-card__img"><img src="assets/images/cheesecake.jpg" alt="Basque Cheesecake"><span class="special-tag">Sweet</span></div>
+            <div class="special-card__body">
+              <h3>Basque Cheesecake</h3>
+              <p>Burnt top with a creamy, soft centre.</p>
+              <div class="card__foot"><span class="price">$6.20</span><button class="add-btn" type="button" aria-label="Add Basque Cheesecake" onclick="addToCart('Basque Cheesecake', 6.20, '')">+</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full filterable menu with data-category attributes (Module: Malik Zarrar) -->
+    <section class="sec sec--cream" id="full-menu">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="label">The full menu</p>
+            <h2 class="h-section">Everything, <em>in order.</em></h2>
+          </div>
+          <p class="muted">Filter by category, view ingredients, or add items straight to your order.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter menu by category">
+          <button class="chip is-active" type="button" onclick="filterMenu('all', this)">All</button>
+          <button class="chip" type="button" onclick="filterMenu('coffee', this)">Coffee</button>
+          <button class="chip" type="button" onclick="filterMenu('brunch', this)">Brunch</button>
+          <button class="chip" type="button" onclick="filterMenu('pastry', this)">Pastry</button>
+          <button class="chip" type="button" onclick="filterMenu('sweet', this)">Sweet</button>
+          <button class="chip" type="button" onclick="filterMenu('tea', this)">Tea</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/espresso.jpg" alt="Espresso" loading="lazy">
+            <div class="mcard__body">
+              <h3>Espresso</h3>
+              <p>Concentrated, syrupy and bright. The honest test of a bar.</p>
+              <div class="mcard__foot"><span class="price">$3.20</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Espresso','Coffee',3.20,'Concentrated, syrupy and bright. The honest test of a bar.','Single-origin espresso blend, 18g dose','assets/images/espresso.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Espresso" onclick="addToCart('Espresso',3.20,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/flat-white.jpg" alt="Flat White" loading="lazy">
+            <div class="mcard__body">
+              <h3>Flat White</h3>
+              <p>Double shot with silky, thin microfoam.</p>
+              <div class="mcard__foot"><span class="price">$4.20</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Flat White','Coffee',4.20,'Double shot with silky, thin microfoam.','Double espresso, steamed whole milk','assets/images/flat-white.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Flat White" onclick="addToCart('Flat White',4.20,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/latte.jpg" alt="Signature Latte" loading="lazy">
+            <div class="mcard__body">
+              <h3>Signature Latte <span class="tag">House</span></h3>
+              <p>Double espresso, steamed milk and a soft, even texture.</p>
+              <div class="mcard__foot"><span class="price">$4.80</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Signature Latte','Coffee',4.80,'Double espresso, steamed milk and a soft, even texture.','Double espresso, steamed whole milk','assets/images/latte.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Signature Latte" onclick="addToCart('Signature Latte',4.80,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/cappuccino.jpg" alt="Cappuccino" loading="lazy">
+            <div class="mcard__body">
+              <h3>Cappuccino</h3>
+              <p>Equal parts espresso, milk and foam. Dusted with cocoa.</p>
+              <div class="mcard__foot"><span class="price">$4.40</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Cappuccino','Coffee',4.40,'Equal parts espresso, milk and foam. Dusted with cocoa.','Espresso, steamed milk, foam, cocoa','assets/images/cappuccino.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Cappuccino" onclick="addToCart('Cappuccino',4.40,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/cortado.jpg" alt="Cortado" loading="lazy">
+            <div class="mcard__body">
+              <h3>Cortado</h3>
+              <p>Espresso cut with warm milk in equal measure.</p>
+              <div class="mcard__foot"><span class="price">$3.90</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Cortado','Coffee',3.90,'Espresso cut with warm milk in equal measure.','Espresso, warm whole milk','assets/images/cortado.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Cortado" onclick="addToCart('Cortado',3.90,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/pourover.jpg" alt="Pour-over" loading="lazy">
+            <div class="mcard__body">
+              <h3>Pour-over <span class="tag">Slow bar</span></h3>
+              <p>Hand-brewed to order. Clean, layered and aromatic.</p>
+              <div class="mcard__foot"><span class="price">$5.50</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Pour-over','Coffee',5.50,'Hand-brewed to order. Clean, layered and aromatic.','Single-origin filter coffee, 300ml','assets/images/pourover.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Pour-over" onclick="addToCart('Pour-over',5.50,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="coffee">
+            <img class="mcard__img" src="assets/images/coldbrew.jpg" alt="Cold Brew" loading="lazy">
+            <div class="mcard__body">
+              <h3>Cold Brew</h3>
+              <p>Steeped for 18 hours and served chilled over ice.</p>
+              <div class="mcard__foot"><span class="price">$4.60</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Cold Brew','Coffee',4.60,'Steeped for 18 hours and served chilled over ice.','18-hour cold-steeped coffee, ice','assets/images/coldbrew.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Cold Brew" onclick="addToCart('Cold Brew',4.60,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="brunch">
+            <img class="mcard__img" src="assets/images/avocado.jpg" alt="Smashed Avocado toast" loading="lazy">
+            <div class="mcard__body">
+              <h3>Smashed Avocado <span class="tag">V</span></h3>
+              <p>Sourdough, lemon, chilli flakes and a soft poached egg.</p>
+              <div class="mcard__foot"><span class="price">$9.50</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Smashed Avocado','Brunch',9.50,'Sourdough, lemon, chilli flakes and a soft poached egg.','Sourdough, avocado, lemon, chilli, egg','assets/images/avocado.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Smashed Avocado" onclick="addToCart('Smashed Avocado',9.50,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="brunch">
+            <img class="mcard__img" src="assets/images/baked-eggs.jpg" alt="Baked Eggs shakshuka" loading="lazy">
+            <div class="mcard__body">
+              <h3>Baked Eggs <span class="tag">V</span></h3>
+              <p>Spiced tomato, peppers and herbs, served with toast.</p>
+              <div class="mcard__foot"><span class="price">$11.00</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Baked Eggs','Brunch',11.00,'Spiced tomato, peppers and herbs, served with toast.','Eggs, tomato, bell peppers, herbs, toast','assets/images/baked-eggs.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Baked Eggs" onclick="addToCart('Baked Eggs',11.00,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="brunch">
+            <img class="mcard__img" src="assets/images/granola.jpg" alt="Granola Bowl" loading="lazy">
+            <div class="mcard__body">
+              <h3>Granola Bowl <span class="tag">V</span></h3>
+              <p>Toasted oats, creamy yoghurt and seasonal fruit.</p>
+              <div class="mcard__foot"><span class="price">$8.50</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Granola Bowl','Brunch',8.50,'Toasted oats, creamy yoghurt and seasonal fruit.','Oats, yoghurt, berries, figs, honey','assets/images/granola.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Granola Bowl" onclick="addToCart('Granola Bowl',8.50,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="pastry">
+            <img class="mcard__img" src="assets/images/croissant.jpg" alt="Butter Croissant" loading="lazy">
+            <div class="mcard__body">
+              <h3>Butter Croissant</h3>
+              <p>Layered, golden and baked fresh every morning.</p>
+              <div class="mcard__foot"><span class="price">$3.80</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Butter Croissant','Pastry',3.80,'Layered, golden and baked fresh every morning.','Butter, flour, milk, yeast','assets/images/croissant.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Butter Croissant" onclick="addToCart('Butter Croissant',3.80,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="pastry">
+            <img class="mcard__img" src="assets/images/pain-au-chocolat.jpg" alt="Pain au Chocolat" loading="lazy">
+            <div class="mcard__body">
+              <h3>Pain au Chocolat</h3>
+              <p>Laminated dough wrapped around dark chocolate.</p>
+              <div class="mcard__foot"><span class="price">$4.20</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Pain au Chocolat','Pastry',4.20,'Laminated dough wrapped around dark chocolate.','Butter, flour, dark chocolate','assets/images/pain-au-chocolat.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Pain au Chocolat" onclick="addToCart('Pain au Chocolat',4.20,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="pastry">
+            <img class="mcard__img" src="assets/images/cinnamon-roll.jpg" alt="Cinnamon Roll" loading="lazy">
+            <div class="mcard__body">
+              <h3>Cinnamon Roll</h3>
+              <p>Soft, spiced and lightly glazed while warm.</p>
+              <div class="mcard__foot"><span class="price">$4.50</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Cinnamon Roll','Pastry',4.50,'Soft, spiced and lightly glazed while warm.','Flour, butter, cinnamon, sugar glaze','assets/images/cinnamon-roll.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Cinnamon Roll" onclick="addToCart('Cinnamon Roll',4.50,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="sweet">
+            <img class="mcard__img" src="assets/images/layer-cake.jpg" alt="Layer Cake Slice" loading="lazy">
+            <div class="mcard__body">
+              <h3>Layer Cake Slice</h3>
+              <p>Soft sponge, light cream and a deep chocolate glaze.</p>
+              <div class="mcard__foot"><span class="price">$5.80</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Layer Cake Slice','Sweet',5.80,'Soft sponge, light cream and a deep chocolate glaze.','Sponge cake, cream, chocolate glaze','assets/images/layer-cake.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Layer Cake Slice" onclick="addToCart('Layer Cake Slice',5.80,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="sweet">
+            <img class="mcard__img" src="assets/images/cheesecake.jpg" alt="Basque Cheesecake" loading="lazy">
+            <div class="mcard__body">
+              <h3>Basque Cheesecake</h3>
+              <p>Burnt top with a creamy centre, served room temperature.</p>
+              <div class="mcard__foot"><span class="price">$6.20</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Basque Cheesecake','Sweet',6.20,'Burnt top with a creamy centre, served room temperature.','Cream cheese, eggs, cream, sugar','assets/images/cheesecake.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Basque Cheesecake" onclick="addToCart('Basque Cheesecake',6.20,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="sweet">
+            <img class="mcard__img" src="assets/images/chocolate-tart.jpg" alt="Chocolate Tart" loading="lazy">
+            <div class="mcard__body">
+              <h3>Chocolate Tart <span class="tag">V</span></h3>
+              <p>Dark chocolate ganache inside a crisp baked shell.</p>
+              <div class="mcard__foot"><span class="price">$6.00</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Chocolate Tart','Sweet',6.00,'Dark chocolate ganache inside a crisp baked shell.','Dark chocolate, cream, butter, flour','assets/images/chocolate-tart.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Chocolate Tart" onclick="addToCart('Chocolate Tart',6.00,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="tea">
+            <img class="mcard__img" src="assets/images/jasmine-tea.jpg" alt="Jasmine Pearl Tea" loading="lazy">
+            <div class="mcard__body">
+              <h3>Jasmine Pearl</h3>
+              <p>Hand-rolled green tea scented with jasmine blossom.</p>
+              <div class="mcard__foot"><span class="price">$4.00</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Jasmine Pearl','Tea',4.00,'Hand-rolled green tea scented with jasmine blossom.','Green tea leaves, jasmine blossom','assets/images/jasmine-tea.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Jasmine Pearl" onclick="addToCart('Jasmine Pearl',4.00,'')">+</button></div></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-category="tea">
+            <img class="mcard__img" src="assets/images/earl-grey.jpg" alt="Earl Grey Tea" loading="lazy">
+            <div class="mcard__body">
+              <h3>Earl Grey</h3>
+              <p>Classic black tea with bergamot, brewed fresh in a pot.</p>
+              <div class="mcard__foot"><span class="price">$3.80</span><div class="mcard__btns"><button class="link-btn" type="button" onclick="openDetails('Earl Grey','Tea',3.80,'Classic black tea with bergamot, brewed fresh in a pot.','Black tea leaves, bergamot oil','assets/images/earl-grey.jpg')">Details</button><button class="add-btn" type="button" aria-label="Add Earl Grey" onclick="addToCart('Earl Grey',3.80,'')">+</button></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom drink builder (Module: Muneeb Ullah) -->
+    <section class="sec sec--espresso" id="builder">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="label">Make it yours</p>
+            <h2 class="h-section">Build your <em>own cup.</em></h2>
+          </div>
+          <p class="muted">Choose your drink, milk, size, sweetness, and extras to calculate your price live.</p>
+        </div>
+
+        <div class="builder">
+          <div class="builder__preview">
+            <img id="builderImg" src="assets/images/espresso.jpg" alt="Preview of your custom drink">
+            <div class="builder__info">
+              <p class="label">Your cup</p>
+              <h3 id="builderTitle">Regular Espresso</h3>
+              <p id="builderSummary" class="muted">No milk · Unsweetened</p>
+              <p class="builder__price" id="builderPrice">$3.20</p>
+              <button class="btn" type="button" onclick="addCustomCup()">Add to order</button>
+            </div>
+          </div>
+
+          <form class="builder__form">
+            <div class="field">
+              <label for="bDrink">Base Drink</label>
+              <select id="bDrink" onchange="updateBuilder()">
+                <option value="Espresso" data-price="3.20" data-img="assets/images/espresso.jpg">Espresso ($3.20)</option>
+                <option value="Flat White" data-price="4.20" data-img="assets/images/flat-white.jpg">Flat White ($4.20)</option>
+                <option value="Latte" data-price="4.80" data-img="assets/images/latte.jpg">Latte ($4.80)</option>
+                <option value="Cappuccino" data-price="4.40" data-img="assets/images/cappuccino.jpg">Cappuccino ($4.40)</option>
+                <option value="Filter Coffee" data-price="3.80" data-img="assets/images/pourover.jpg">Filter Coffee ($3.80)</option>
+              </select>
+            </div>
+
+            <div class="field-row field-row--two">
+              <div class="field">
+                <label for="bMilk">Milk</label>
+                <select id="bMilk" onchange="updateBuilder()">
+                  <option value="No milk" data-price="0">No milk ($0.00)</option>
+                  <option value="Whole milk" data-price="0">Whole milk ($0.00)</option>
+                  <option value="Oat milk" data-price="0.60">Oat milk (+$0.60)</option>
+                  <option value="Almond milk" data-price="0.60">Almond milk (+$0.60)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bSize">Size</label>
+                <select id="bSize" onchange="updateBuilder()">
+                  <option value="Small" data-price="-0.40">Small (-$0.40)</option>
+                  <option value="Regular" data-price="0" selected>Regular ($0.00)</option>
+                  <option value="Large" data-price="0.80">Large (+$0.80)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bSweet">Sweetness</label>
+              <select id="bSweet" onchange="updateBuilder()">
+                <option value="Unsweetened" selected>None (Unsweetened)</option>
+                <option value="Lightly sweet">Light</option>
+                <option value="Sweet">Sweet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Extras</label>
+              <div class="check-group">
+                <label class="check-item"><input type="checkbox" class="b-extra" value="Extra shot" data-price="0.80" onchange="updateBuilder()">Extra shot (+$0.80)</label>
+                <label class="check-item"><input type="checkbox" class="b-extra" value="Vanilla" data-price="0.50" onchange="updateBuilder()">Vanilla (+$0.50)</label>
+                <label class="check-item"><input type="checkbox" class="b-extra" value="Honey" data-price="0.50" onchange="updateBuilder()">Honey (+$0.50)</label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masonry image gallery (Module: Hasnain Haider) -->
+    <section class="sec sec--cream" id="gallery">
+      <div class="container">
+        <p class="label">The gallery</p>
+        <h2 class="h-section">A room built <em>for lingering.</em></h2>
+        <div class="gal-grid">
+          <figure class="g g--a"><img src="assets/images/g1.jpg" alt="Espresso bar counter" loading="lazy"><figcaption>The bar</figcaption></figure>
+          <figure class="g g--b"><img src="assets/images/g2.jpg" alt="Latte art" loading="lazy"><figcaption>Latte art</figcaption></figure>
+          <figure class="g g--c"><img src="assets/images/g8.jpg" alt="Roasted beans" loading="lazy"><figcaption>Small-batch roast</figcaption></figure>
+          <figure class="g g--d"><img src="assets/images/g4.jpg" alt="Warm café lights" loading="lazy"><figcaption>Evening light</figcaption></figure>
+          <figure class="g g--e"><img src="assets/images/g3.jpg" alt="Cappuccino" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+          <figure class="g g--f"><img src="assets/images/g6.jpg" alt="Flat white" loading="lazy"><figcaption>Flat white</figcaption></figure>
+          <figure class="g g--g"><img src="assets/images/g7.jpg" alt="Tea service" loading="lazy"><figcaption>Tea service</figcaption></figure>
+          <figure class="g g--h"><img src="assets/images/g5.jpg" alt="Cold brew over ice" loading="lazy"><figcaption>Cold brew</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Café rituals and experiences (Module: Hasnain Haider) -->
+    <section class="sec sec--coffee" id="rituals">
+      <div class="container">
+        <p class="label">Rituals</p>
+        <h2 class="h-section">More than <em>a cup.</em></h2>
+        <ul class="rituals">
+          <li><span class="num">01</span><div><h3>Tasting Flight</h3><p>Three coffees side by side, brewed three ways, with notes on what to taste for.</p></div><span class="meta">60 min · up to 6 guests</span><a class="btn-ghost btn--sm" href="#visit">Enquire</a></li>
+          <li><span class="num">02</span><div><h3>Home Brew Class</h3><p>Hands-on pour-over and espresso basics so the good cup follows you home.</p></div><span class="meta">90 min · small group</span><a class="btn-ghost btn--sm" href="#visit">Enquire</a></li>
+          <li><span class="num">03</span><div><h3>Private Table</h3><p>A reserved corner of the room for celebrations, meetings or a long catch-up.</p></div><span class="meta">8 – 12 guests</span><a class="btn-ghost btn--sm" href="#visit">Enquire</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ accordion built with pure HTML details/summary (Module: Hasnain Haider) -->
+    <section class="sec sec--cream" id="faq">
+      <div class="container faq">
+        <div>
+          <p class="label">Good to know</p>
+          <h2 class="h-section">Questions, <em>answered.</em></h2>
+          <p class="muted">Quick answers before your visit to CUIVRE.</p>
+        </div>
+        <div class="accordion">
+          <details open><summary>Do you take reservations?</summary><p>Yes. Fill out the reservation form below and it will open WhatsApp with your details pre-filled.</p></details>
+          <details><summary>Can I order ahead for pickup?</summary><p>Yes. Add items from the menu or build your own cup, choose Pickup in the cart, and send it on WhatsApp.</p></details>
+          <details><summary>Do you have plant-based options?</summary><p>Oat and almond milk are available for any coffee drink, and several brunch and sweet items are vegetarian.</p></details>
+          <details><summary>Can I buy coffee beans to take home?</summary><p>Yes. Roasted single-origin beans are available at the bar in 250g bags, whole or ground to order.</p></details>
+          <details><summary>Is the café suitable for studying or working?</summary><p>Yes. Calm seating, free Wi-Fi, and power outlets along the side tables are available all day.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact info and validated reservation form (Module: Hasnain Haider) -->
+    <section class="sec sec--espresso" id="visit">
+      <div class="container visit">
+        <div>
+          <p class="label">Contact &amp; reservations</p>
+          <h2 class="h-section">Come and <em>sit down.</em></h2>
+          <dl class="details">
+            <div><dt>Address</dt><dd>Gulshan-e-Jamal, Karachi, Pakistan</dd></div>
+            <div><dt>Phone</dt><dd>+92 300 1234567</dd></div>
+            <div><dt>Email</dt><dd>cuivre@gmail.com</dd></div>
+          </dl>
+          <table class="hours" aria-label="Opening hours">
+            <tbody>
+              <tr><th scope="row">Monday – Friday</th><td>07:30 – 22:00</td></tr>
+              <tr><th scope="row">Saturday – Sunday</th><td>08:30 – 22:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="reserve" id="reserveForm" onsubmit="return submitReservation(event)" novalidate>
+          <h3>Reserve a table</h3>
+          <p class="muted">Demo form: submitting validates your details and opens WhatsApp with your booking message.</p>
+          <div class="field">
+            <label for="rName">Full Name</label>
+            <input id="rName" type="text" autocomplete="name" placeholder="Your name" required>
+            <p class="err-msg" id="errName"></p>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="rDate">Date</label><input id="rDate" type="date" required><p class="err-msg" id="errDate"></p></div>
+            <div class="field">
+              <label for="rTime">Time</label>
+              <select id="rTime" required>
+                <option value="">Select</option>
+                <option value="08:00">08:00</option><option value="10:00">10:00</option>
+                <option value="12:00">12:00</option><option value="14:00">14:00</option>
+                <option value="16:00">16:00</option><option value="18:00">18:00</option>
+                <option value="20:00">20:00</option>
+              </select>
+              <p class="err-msg" id="errTime"></p>
+            </div>
+            <div class="field">
+              <label for="rGuests">Guests</label>
+              <select id="rGuests">
+                <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option><option value="4">4 guests</option><option value="5+">5+ guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="rNote">Notes (optional)</label><input id="rNote" type="text" placeholder="Occasion, seating preference, allergies"></div>
+          <button class="btn btn--full" type="submit">Reserve on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with course info and group member list -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__mark" aria-hidden="true">CUIVRE</p>
+        <ul class="footer__nav">
+          <li><a href="#story">Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#full-menu">Full Menu</a></li>
+          <li><a href="#builder">Build Cup</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__team">
+        <p class="footer__course"><strong>Bahria University (Karachi Campus)</strong> · Dept. of Software Engineering · ICT (ICL 301) · BSE-[4]-1(B) · Instructor: Zoobia Zeeshan</p>
+        <ul class="team-list">
+          <li><strong>Abdullah</strong> — 02-131262-120 (Team Lead)</li>
+          <li><strong>Malik Zarrar Haider Awan</strong> — 02-131262-054</li>
+          <li><strong>Muneeb Ullah</strong> — 02-131262-026</li>
+          <li><strong>Hasnain Haider</strong> — 02-131262-121</li>
+        </ul>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 CUIVRE Coffee Atelier. Front-end ICT Project Demonstration.</p>
+        <p>Instagram · Facebook · TikTok</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Item details popup modal (Module: Malik Zarrar) -->
+  <div class="modal-bg" id="detailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Close details" onclick="closeDetails()">×</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-body">
+        <p class="label" id="modalCat">Coffee</p>
+        <h2 id="modalTitle">Item</h2>
+        <p id="modalDesc" class="muted"></p>
+        <p><strong>Ingredients:</strong> <span id="modalIngr"></span></p>
+        <p class="builder__price" id="modalPrice">$0.00</p>
+        <button class="btn" type="button" id="modalAddBtn">Add to order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-in order drawer (Module: Muneeb Ullah) -->
+  <div class="drawer-bg" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-labelledby="cartTitle">
+      <div class="drawer-head">
+        <h2 id="cartTitle">Your order</h2>
+        <button class="modal-close" type="button" aria-label="Close order" onclick="closeCart()">×</button>
+      </div>
+      <div class="drawer-body">
+        <p id="cartEmpty" class="muted">Your order is empty. Add items from the menu or build your own cup.</p>
+        <ul id="cartList" class="cart-list"></ul>
+        <div class="field">
+          <label>Order Type</label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="orderMode" value="Pickup" checked>Pickup</label>
+            <label class="check-item"><input type="radio" name="orderMode" value="Dine-in">Dine-in</label>
+          </div>
+        </div>
+        <div class="field"><label for="cartNote">Notes (optional)</label><input id="cartNote" type="text" placeholder="Allergies, pickup time, name"></div>
+      </div>
+      <div class="drawer-foot">
+        <div class="cart-total-row"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn--full" type="button" onclick="sendOrderWhatsApp()">Send order on WhatsApp</button>
+        <button class="clear-btn" type="button" onclick="clearCart()">Clear order</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Script is placed at the bottom so HTML loads before JS runs -->
+  <script src="js/main.js"></script>
+</body>
+</html>
